@@ -1,0 +1,24 @@
+# Decision log
+
+Every design decision is recorded as a numbered record (lightweight ADR). Status is **Accepted**, **Proposed** (suggested, awaiting my call), or **Superseded**.
+
+| # | Decision | Status | Date |
+|---|---|---|---|
+| [0001](0001-choose-design-1.md) | Study proof gaming in Rattle (Design 1), not a language contest | Accepted | 2026-12-20 |
+| [0002](0002-integer-maths-tasks.md) | Tasks are integer-heavy maths kernels with known answers | Accepted | 2026-12-20 |
+| [0003](0003-measure-adequacy-not-answers.md) | Measure contract adequacy, not only correct answers | Accepted | 2026-12-20 |
+| [0004](0004-fold-documentation-study-into-rq3.md) | Fold the documentation study (Design 3) into RQ3 | Accepted | 2026-12-20 |
+| [0005](0005-literature-review-form.md) | No formal literature review form chosen for now | Accepted | 2026-12-20 |
+| [0006](0006-include-non-anthropic-model.md) | Include at least one non-Anthropic model | Proposed | 2026-12-20 |
+| [0007](0007-reference-contract-language.md) | Language for human reference contracts | Proposed (open) | 2026-12-20 |
+
+## Template
+```
+# NNNN. Title
+- Status:
+- Date:
+## Context
+## Decision
+## Alternatives considered
+## Consequences
+```
