@@ -89,6 +89,21 @@ Ran `bcdedit /set hypervisorlaunchtype auto` (administrator) and restarted at 12
 - The log has many harmless notes that some functions stay as calls in the MIR optimiser; the README warns about these.
 - Note on "no theorem covers it": the compiler's proofs are about its source, but the `rattle` executable links AnTT and musl, which are not verified. This is part of the trusted base I record in the [overview](../research/rattle-overview.md).
 
-## Remaining steps
-1. Smoke test: build and run the repo's `tests/programs/cat` test with Bazel
-2. Build `tests/programs/vec` and `examples/rounding`
+## 2026-12-20 — First test: `cat`
+
+- Command: `bazel test //tests/programs/cat:all` in `rattle/`.
+- Result: 4 of 4 tests pass (baseline, O3, O3 crates, plain). Exit status 0.
+- Time: 2 min 54 s wall clock, 109 Bazel actions. Most of it was checking the theorems and typing of `//library/core` and `//library/std`, which Bazel now caches.
+- Bazel runs each check in its Linux sandbox, which the Rattle README recommends because tests run unverified programs.
+
+## 2026-12-20 — `vec` and `rounding`
+
+- Command: `bazel test //tests/programs/vec/... //examples/rounding/...` in `rattle/`.
+- Result: 9 of 9 tests pass. Exit status 0. 17.7 s wall clock, 164 Bazel actions, with the standard library already cached from the `cat` run.
+- `vec`: the list type whose `at` accessor has no bounds check, because each caller must prove the index is in range. Bazel checked its contracts and ran the app's tests (baseline, O3, O3 crates, interpreter, plain).
+- `rounding`: 17 `f32` maths functions proved to return the nearest float for every argument. Bazel checked the library's typing and theorem, including the proof search for hard cases, and ran the `hard` tests.
+- I checked that the build log shows the theorem check for `//examples/rounding:rounding` and that no build file sets `proved = False`, so the short time is not proofs being skipped.
+
+## Setup complete
+
+The toolchain builds, verifies and runs Rattle programs on this machine. Next is the study itself: writing the task set and reference contracts in the [protocol](../design/study-protocol.md).

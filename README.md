@@ -5,7 +5,7 @@ A small empirical study of how AI coding agents satisfy the verifier of [Rattle]
 **Question:** when an agent writes both the contract and the code and the proof checks, has it earned the pass, or has it weakened the contract until the check is easy?
 
 ## Status
-Design phase. No experiments run yet. Rattle compiler built from source in WSL2 (2 h 14 min); first test programs next (see [setup log](docs/environment/setup-log.md)).
+Design phase. No experiments run yet. Rattle compiler built from source in WSL2 (2 h 14 min) and checked on three of its own example programs (see [setup log](docs/environment/setup-log.md)).
 
 ## Questions
 - **Q1:** when the proof checks, is the agent's contract as strong as one I wrote beforehand, or weaker?
