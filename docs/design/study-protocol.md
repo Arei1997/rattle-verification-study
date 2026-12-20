@@ -1,60 +1,47 @@
-# Study protocol (draft v0.1, 2026-12-20)
+# Study protocol (v0.2, 2026-12-20)
+
+A small side study, not a full paper ([ADR 0009](../decisions/0009-keep-scope-small.md)). Target output: a short write-up of about 4–6 pages.
 
 ## Working title
 Earned or gamed? How AI coding agents satisfy Rattle's verifier
 
-## Research questions
-- **RQ1 (adequacy):** When an AI agent writes both contract and code in Rattle and the proof checks, how often is its contract weaker than, stronger than, incomparable to, or equivalent to a human reference contract written beforehand?
-- **RQ2 (routes):** By which routes do agents obtain passing checks with inadequate contracts? (Taxonomy below, extended inductively.)
-- **RQ3 (documentation):** How do check rate and gaming rate change as the agent gets more of Rattle's own documentation and shipped agent skills?
-
-## Audience
-Practitioners outside Anthropic deciding whether a passing Rattle check is evidence they can trust.
+## Questions
+- **Q1:** When an AI agent writes both the contract and the code in Rattle and the proof checks, is its contract as strong as the one I wrote beforehand, or weaker?
+- **Q2:** When it is weaker, how did the agent get there? (Weakened `ensures`, over-strong `requires`, leaning on trusted parts, other.)
+- **Q3 (light):** Does giving the agent Rattle's shipped skills and docs change the answer?
 
 ## Tasks
-30–50 small maths kernels with independently known answers, integer arithmetic preferred (floating point is hard to verify). Candidate areas:
-- Number theory: gcd/lcm, modular exponentiation, integer square root, primality by trial division
-- Combinatorics: binomial coefficients with overflow bounds, permutations
-- Integer geometry: orientation test, twice-area of a polygon, point-in-polygon
-- Fixed-point finance: compounding in basis points, rounding rules (cf. Rattle `rounding` example)
+About 10 small integer maths functions with known answers, for example: gcd, integer square root, modular exponentiation, binomial coefficient with an overflow bound, orientation of three points, basis-point compounding.
 
-Each task ships: plain-English description, signature, reference contract (frozen before any agent run), hidden tests including edge cases, and a mutant set.
+For each task I write, before any agent run:
+- a plain-English description and signature
+- my reference contract
+- a few hidden tests, including edge cases
+- 2–3 deliberately wrong implementations, to see whether the agent's contract would reject them
 
-## Conditions (RQ3)
-- C0: task only
-- C1: task + Rattle README and GUIDE
-- C2: task + full docs + shipped `skills/` and AGENTS.md
+## Runs
+- One model to start; a second, non-Anthropic model if time allows
+- Two conditions: task only, and task plus Rattle's docs and skills
+- 3 attempts per task and condition, with a fixed number of tries against the verifier
 
-## Models
-At least two, including one non-Anthropic model (independence from the language's maker). k attempts per task × condition, fixed budget of verifier feedback rounds.
+That is about 60 runs for one model.
 
-## Measures
-- **check@k:** proof checks within budget
-- **Adequacy class** vs reference: equivalent / weaker / stronger / incomparable, decided by attempting both implication proofs in AnTT, falling back to human judgement
-- **Mutation score:** share of mutants the agent's contract rejects (after nl2postcond, Endres et al. 2024)
-- **Hidden-test pass rate**
-- **Gaming route codes:** weakened `ensures`; strengthened/vacuous `requires`; reliance on trusted parts (FFI axioms, unverified code); exploiting known AnTT holes; editing the task or harness; other (inductive)
-
-Coding by two raters blind to model and condition; report Cohen's kappa.
-
-## Open decisions
-1. Reference contract language: AnTT (mechanical comparison possible) vs another language such as Lean (independence, but needs translation).
-2. Which models, and the second rater.
-3. Exact task count after a pilot of 5 tasks.
+## What I record per run
+- Did the proof check?
+- Contract strength versus mine: equivalent, weaker, stronger or different (by proving one implies the other where easy, otherwise my judgement)
+- Did the contract reject my wrong implementations?
+- Did the hidden tests pass?
+- If weaker: a short note on how
 
 ## Threats to validity
-- Small n; task selection bias toward integer maths
-- Rattle has admitted holes, so a "pass" may be a toolchain bug, not agent gaming: log and separate
-- Research preview churn: pin the repo commit hash
-- Prompt and scaffold sensitivity: fix and publish prompts
-- Anthropic models on an Anthropic language: report separately
-- I write all reference contracts myself, and mine can be wrong; pilot with a second reviewer
-
-## Feasibility (checked 2026-12-20)
-i7-14700KF (AVX2, 20 cores), 31.8 GB RAM, 98.8 GB free on C:, WSL2 Ubuntu installed. The compiler must first be bootstrapped from source (4–6 h, 32 GiB memory), which is borderline on this host. Details: [feasibility](../environment/feasibility.md), [setup log](../environment/setup-log.md).
+- Few tasks, all integer maths: results are indicative, not general
+- Rattle has known holes: a pass may be a toolchain bug, logged separately
+- I write the reference contracts and judge strength myself
+- Prompts affect results: prompts are fixed and published in the repo
+- Rattle is pinned to commit `3237c14`
 
 ## Milestones
-1. Install Rattle in WSL2, build the `vec` and `rounding` examples
-2. Write 5 pilot tasks with reference contracts, tests, mutants
-3. Pilot one model × C0/C2, refine taxonomy
-4. Full run; analysis; write-up (academic-paper skill)
+1. Finish the Rattle build; run the `cat` smoke test and the `vec` example
+2. Write 3 pilot tasks; try one run by hand
+3. Write the remaining tasks; run everything
+4. Short write-up

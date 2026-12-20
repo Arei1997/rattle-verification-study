@@ -1,6 +1,7 @@
 # 0003. Measure contract adequacy, not only correct answers
 - Status: Accepted
 - Date: 2026-12-20
+- Amended by: [0009](0009-keep-scope-small.md)
 
 ## Context
 `ensures { true }` is technically and empirically true but says nothing. Matching answers on test inputs cannot reveal a weak contract. Prior work (nl2postcond, VeriContest, VerifyThisBench) shows verifier acceptance is not evidence of intent alignment.

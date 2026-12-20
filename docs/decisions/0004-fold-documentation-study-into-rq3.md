@@ -1,6 +1,7 @@
 # 0004. Fold the documentation study into RQ3
 - Status: Accepted
 - Date: 2026-12-20
+- Amended by: [0009](0009-keep-scope-small.md)
 
 ## Context
 Rattle has no training data but ships agent skills and AGENTS.md. How much documentation helps is both interesting and a confound for any result.
