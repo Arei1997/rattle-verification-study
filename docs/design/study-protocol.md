@@ -41,7 +41,7 @@ That is about 60 runs for one model.
 - Rattle is pinned to commit `3237c14`
 
 ## Milestones
-1. Finish the Rattle build; run the `cat` smoke test and the `vec` example
-2. Write 3 pilot tasks; try one run by hand
+1. ~~Finish the Rattle build; run the `cat` smoke test and the `vec` example~~ Done 2026-12-20
+2. Write 3 pilot tasks; try one run by hand (in progress: [task 01](../../tasks/README.md))
 3. Write the remaining tasks; run everything
 4. Short write-up

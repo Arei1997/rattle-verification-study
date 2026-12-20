@@ -1,0 +1,2 @@
+# Rattle rejects Windows line endings, so task files always use LF.
+tasks/** text eol=lf

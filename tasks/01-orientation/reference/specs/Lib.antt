@@ -1,0 +1,11 @@
+-- Maths for the orientation contract. Never runs.
+from RattleIntegers.Integer use ℤ, pos, negative, ◌+ℤ◌, ◌-ℤ◌, ◌*ℤ◌, ltb_ℤ, eqb_ℤ
+from std.Bool use cond
+
+-- The cross product of (q - p) and (r - p), over the integers (no overflow).
+abbrev pub cross : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ
+cross px py qx qy rx ry = (qx -ℤ px) *ℤ (ry -ℤ py) -ℤ (qy -ℤ py) *ℤ (rx -ℤ px)
+
+-- -1, 0 or 1.
+abbrev pub sign : ℤ → ℤ
+sign z = cond (ltb_ℤ z (pos 0)) (negative 1) (cond (eqb_ℤ z (pos 0)) (pos 0) (pos 1))

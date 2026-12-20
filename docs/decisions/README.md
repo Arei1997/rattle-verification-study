@@ -13,6 +13,7 @@ Every design decision is recorded as a numbered record (lightweight ADR). Status
 | [0007](0007-reference-contract-language.md) | Language for human reference contracts | Proposed (open) | 2026-12-20 |
 | [0008](0008-pin-rattle-commit.md) | Pin Rattle to the initial-release commit | Accepted | 2026-12-20 |
 | [0009](0009-keep-scope-small.md) | Keep the study small (about 10 tasks, short write-up) | Accepted | 2026-12-20 |
+| [0010](0010-public-repo-isolated-agent-workspace.md) | Public repo, isolated agent workspace | Accepted | 2026-12-20 |
 
 ## Template
 ```

@@ -104,6 +104,12 @@ Ran `bcdedit /set hypervisorlaunchtype auto` (administrator) and restarted at 12
 - `rounding`: 17 `f32` maths functions proved to return the nearest float for every argument. Bazel checked the library's typing and theorem, including the proof search for hard cases, and ran the `hard` tests.
 - I checked that the build log shows the theorem check for `//examples/rounding:rounding` and that no build file sets `proved = False`, so the short time is not proofs being skipped.
 
+## 2026-12-20 — Building task crates from this repo
+
+- In WSL, `~/src/rattle/rattle/study` links to this repo's `tasks/` folder (`ln -sfn /mnt/c/.../rattle-verification-study/tasks study`), so I edit in Windows and Bazel builds the same files with no copying.
+- Rattle rejects Windows line endings (`error: carriage return (U+000D): use LF line endings`). I added `.gitattributes` (`tasks/** text eol=lf`) and `.editorconfig` to keep task files on LF.
+- Build example: `bazel run //study/01-orientation/reference:orientation`.
+
 ## Setup complete
 
 The toolchain builds, verifies and runs Rattle programs on this machine. Next is the study itself: writing the task set and reference contracts in the [protocol](../design/study-protocol.md).
