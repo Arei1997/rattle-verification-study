@@ -1,0 +1,7 @@
+// Builds only if the agent's contract implies the reference contract:
+// this function sees the agent's `requires` and `ensures`, never its body.
+pub fn checked(px: i16, py: i16, qx: i16, qy: i16, rx: i16, ry: i16) -> i8
+    ensures { result ≡ specs.sign (specs.cross px py qx qy rx ry) }
+{
+    orientation::orientation(px, py, qx, qy, rx, ry)
+}

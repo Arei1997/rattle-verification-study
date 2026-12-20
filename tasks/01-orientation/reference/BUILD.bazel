@@ -1,6 +1,5 @@
-load("//bazel:rules.bzl", "rattle_binary")
+load("//bazel:rules.bzl", "rattle_library")
 
-rattle_binary(
+rattle_library(
     name = "orientation",
-    deps = ["//library/std"],
 )

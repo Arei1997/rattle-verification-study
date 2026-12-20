@@ -4,7 +4,7 @@ One folder per task. Everything is written before any agent run.
 
 | File | Contents | Agent sees it? |
 |---|---|---|
-| `task.md` | Plain-English description and signature | Yes |
+| `task.md` | Plain-English description and signature (the agent gets it as `TASK.md`, plus [the run prompt](../harness/prompt_task01.md)) | Yes |
 | `reference/` | My contract, specs, proofs and implementation; builds with every proof checked | No |
 | `tests.md` | Hidden tests with expected answers, including edge cases | No |
 | `wrong/` | 2–3 deliberately wrong implementations | No |

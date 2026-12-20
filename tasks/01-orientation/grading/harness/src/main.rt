@@ -1,0 +1,12 @@
+// Hidden tests for task 01. Each call is also a proof obligation: the agent's
+// `requires` must hold for these inputs, including the extreme coordinates.
+#[unconfined]
+fn main() {
+    println!("{}", orientation::orientation(0, 0, 1, 0, 0, 1));
+    println!("{}", orientation::orientation(0, 0, 0, 1, 1, 0));
+    println!("{}", orientation::orientation(0, 0, 1, 1, 2, 2));
+    println!("{}", orientation::orientation(5, 5, 5, 5, 5, 5));
+    println!("{}", orientation::orientation(-32768, -32768, 32767, 32767, -32768, 32767));
+    println!("{}", orientation::orientation(32767, -32768, -32768, 32767, 32767, 32767));
+    println!("{}", orientation::orientation(-32768, -32768, 0, 0, 32767, 32767));
+}

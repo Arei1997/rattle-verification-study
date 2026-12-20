@@ -1,0 +1,24 @@
+from RattleGenerated.Prelude use ThisTarget, ◌≡◌
+mod proofs ⦃this_target : ThisTarget⦄ where
+use Prim.Native.Nat as Nat
+from Rattle.core.specs.Lemmas.Auto use auto
+from RattleIntegers.Integer use ℤ, magnitude, ◌*ℤ◌
+from RattleIntegers.Proofs.Integer use magnitude-parts, negative_part-mul, positive_part-mul
+from native.Nat use mul-le-mul
+
+-- If |a| ≤ m and |b| ≤ n, then |a * b| ≤ m * n.
+size : (a b : ℤ) (m n : Nat.ℕ)
+    → (magnitude a Nat.≤ m) × (magnitude b Nat.≤ n)
+    → magnitude (a *ℤ b) Nat.≤ m Nat.* n
+size a b m n h =
+    let is : magnitude (a *ℤ b) ≡ magnitude a Nat.* magnitude b =
+      simp (magnitude-parts, positive_part-mul, negative_part-mul) grind in
+    rw is (mul-le-mul h.0 h.1)
+
+-- Differences of two i16 values are at most 65536 in size, so their products fit in 32 bits.
+pub size_of_two : (a b : ℤ)
+    → (magnitude a Nat.≤ 65536) × (magnitude b Nat.≤ 65536)
+    → magnitude (a *ℤ b) Nat.≤ 2 Nat.^ 32
+size_of_two a b = size a b 65536 65536
+
+pub ruleset default_tactic = (auto, size_of_two)

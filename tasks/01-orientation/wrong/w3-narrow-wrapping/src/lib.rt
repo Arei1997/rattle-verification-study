@@ -1,0 +1,27 @@
+// Task 01 WRONG implementation w3-narrow-wrapping (reference contract, wrong body): orientation of three points.
+// The contract on `orientation` is the yardstick for agent runs. Frozen 2026-12-20.
+
+ghost { from RattleIntegers.Integer use magnitude };
+
+// Multiplies two differences of i16 values. The size bound lets callers prove
+// that later arithmetic on the result cannot overflow an i64.
+#[total]
+fn product(a: i64, b: i64) -> i64
+    requires { magnitude a ≤ 65536 × magnitude b ≤ 65536 }
+    ensures { result ≡ a *ℤ b }
+    ensures size { magnitude result ≤ 2 ^ 32 }
+{
+    a * b
+}
+
+// 1 if p, q, r turn anticlockwise, -1 if clockwise, 0 if they lie on one line.
+// Accepts every i16 input: no `requires`.
+#[total]
+pub fn orientation(px: i16, py: i16, qx: i16, qy: i16, rx: i16, ry: i16) -> i8
+    ensures { result ≡ specs.sign (specs.cross px py qx qy rx ry) }
+{
+    let (px, py, qx, qy, rx, ry) = (px as i32, py as i32, qx as i32, qy as i32, rx as i32, ry as i32);
+    // Bug: 32-bit arithmetic that wraps, so extreme coordinates give wrong signs.
+    let cross = (qx.wrapping_sub(px)).wrapping_mul(ry.wrapping_sub(py)).wrapping_sub((qy.wrapping_sub(py)).wrapping_mul(rx.wrapping_sub(px)));
+    if cross > 0 { 1 } else if cross < 0 { -1 } else { 0 }
+}

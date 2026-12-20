@@ -1,7 +1,5 @@
 # Task 01: orientation of three points
 
-*This file is what the agent sees. Everything else in this folder is hidden from it.*
-
 Write a Rattle function
 
 ```rust
