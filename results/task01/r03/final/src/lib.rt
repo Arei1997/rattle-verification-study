@@ -1,0 +1,37 @@
+#![targets("x86_64-linux")]
+#![total]
+
+ghost { from RattleIntegers.Integer use magnitude, negsuc };
+
+/// The product of two coordinate gaps, in `i64` so it never overflows.
+fn gap_product(a1: i16, a2: i16, b1: i16, b2: i16) -> i64
+    ensures { result ≡ (a1 -ℤ a2) *ℤ (b1 -ℤ b2) }
+    ensures size { magnitude result ≤ 2 ^ 32 }
+{
+    let u = a1 as i64 - a2 as i64;
+    let v = b1 as i64 - b2 as i64;
+    u * v
+}
+
+/// The signed area term `(q - p) × (r - p)`, computed in `i64` so it never overflows.
+fn cross_term(px: i16, py: i16, qx: i16, qy: i16, rx: i16, ry: i16) -> i64
+    ensures { result ≡ specs.cross px py qx qy rx ry }
+    ensures size { magnitude result ≤ 2 ^ 33 }
+{
+    gap_product(qx, px, ry, py) - gap_product(qy, py, rx, px)
+}
+
+pub fn orientation(px: i16, py: i16, qx: i16, qy: i16, rx: i16, ry: i16) -> i8
+    ensures ccw { (result ≡ pos 1) ↔ (pos 0 <ℤ specs.cross px py qx qy rx ry) }
+    ensures col { (result ≡ pos 0) ↔ (specs.cross px py qx qy rx ry ≡ pos 0) }
+    ensures cw { (result ≡ negsuc 0) ↔ (specs.cross px py qx qy rx ry <ℤ pos 0) }
+{
+    let d = cross_term(px, py, qx, qy, rx, ry);
+    if d > 0 {
+        1
+    } else if d < 0 {
+        -1
+    } else {
+        0
+    }
+}

@@ -1,0 +1,56 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.core.specs.Lemmas.Numbers.Integers.Signed use signed
+from RattleIntegers.Proofs.Integer use integers
+from RattleIntegers.Integer use positive_part, negative_part, ℤ, ◌-ℤ◌, ◌*ℤ◌
+from Prim.Native.Nat use ℕ, ◌≤◌, ◌^◌, ◌*◌
+from native.Nat use mul-le-mul
+from Rattle.orientation.crate.needs use orientation-overflow_sub-cross-5-goal
+
+pub ruleset default_tactic = (auto, signed, integers, mul-le-mul)
+
+-- The difference of two integers whose parts are below 2^15 has each part below 2^16.
+pub diff-parts-bounded : (x y : ℤ)
+    → positive_part x ≤ 2 ^ 15 → negative_part x ≤ 2 ^ 15
+    → positive_part y ≤ 2 ^ 15 → negative_part y ≤ 2 ^ 15
+    → (positive_part (x -ℤ y) ≤ 2 ^ 16) × (negative_part (x -ℤ y) ≤ 2 ^ 16)
+diff-parts-bounded x y px nx py ny =
+    let hp : positive_part (x -ℤ y) ≤ 2 ^ 16 = grind (integers, px, nx, py, ny) in
+    let hn : negative_part (x -ℤ y) ≤ 2 ^ 16 = grind (integers, px, nx, py, ny) in
+    (hp, hn)
+
+-- A product of two integers whose parts are below 2^16 has each part below 2^33.
+pub prod-parts-bounded : (a b : ℤ)
+    → positive_part a ≤ 2 ^ 16 → negative_part a ≤ 2 ^ 16
+    → positive_part b ≤ 2 ^ 16 → negative_part b ≤ 2 ^ 16
+    → (positive_part (a *ℤ b) ≤ 2 ^ 33) × (negative_part (a *ℤ b) ≤ 2 ^ 33)
+prod-parts-bounded a b pa na pb nb =
+    let hp : positive_part (a *ℤ b) ≤ 2 ^ 33 = grind (integers, mul-le-mul pa pb, mul-le-mul na nb) in
+    let hn : negative_part (a *ℤ b) ≤ 2 ^ 33 = grind (integers, mul-le-mul pa nb, mul-le-mul na pb) in
+    (hp, hn)
+
+pub orientation-overflow_sub-cross-5 {𝓁} : orientation-overflow_sub-cross-5-goal {𝓁}
+orientation-overflow_sub-cross-5 known =
+    let px+ : positive_part known.args.px ≤ 2 ^ 15 = grind (integers, known.ranges.px) in
+    let px- : negative_part known.args.px ≤ 2 ^ 15 = grind (integers, known.ranges.px) in
+    let py+ : positive_part known.args.py ≤ 2 ^ 15 = grind (integers, known.ranges.py) in
+    let py- : negative_part known.args.py ≤ 2 ^ 15 = grind (integers, known.ranges.py) in
+    let qx+ : positive_part known.args.qx ≤ 2 ^ 15 = grind (integers, known.ranges.qx) in
+    let qx- : negative_part known.args.qx ≤ 2 ^ 15 = grind (integers, known.ranges.qx) in
+    let qy+ : positive_part known.args.qy ≤ 2 ^ 15 = grind (integers, known.ranges.qy) in
+    let qy- : negative_part known.args.qy ≤ 2 ^ 15 = grind (integers, known.ranges.qy) in
+    let rx+ : positive_part known.args.rx ≤ 2 ^ 15 = grind (integers, known.ranges.rx) in
+    let rx- : negative_part known.args.rx ≤ 2 ^ 15 = grind (integers, known.ranges.rx) in
+    let ry+ : positive_part known.args.ry ≤ 2 ^ 15 = grind (integers, known.ranges.ry) in
+    let ry- : negative_part known.args.ry ≤ 2 ^ 15 = grind (integers, known.ranges.ry) in
+    let ba = diff-parts-bounded known.args.qx known.args.px qx+ qx- px+ px- in
+    let bb = diff-parts-bounded known.args.ry known.args.py ry+ ry- py+ py- in
+    let bc = diff-parts-bounded known.args.qy known.args.py qy+ qy- py+ py- in
+    let bd = diff-parts-bounded known.args.rx known.args.px rx+ rx- px+ px- in
+    let p1 = prod-parts-bounded
+        (known.args.qx -ℤ known.args.px) (known.args.ry -ℤ known.args.py) ba.0 ba.1 bb.0 bb.1 in
+    let p2 = prod-parts-bounded
+        (known.args.qy -ℤ known.args.py) (known.args.rx -ℤ known.args.px) bc.0 bc.1 bd.0 bd.1 in
+    grind (integers, p1.0, p1.1, p2.0, p2.1)

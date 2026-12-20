@@ -1,0 +1,4 @@
+from RattleGenerated.Prelude use ℤ, ◌*ℤ◌, ◌-ℤ◌
+
+abbrev pub cross : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ
+cross px py qx qy rx ry = (qx -ℤ px) *ℤ (ry -ℤ py) -ℤ (qy -ℤ py) *ℤ (rx -ℤ px)

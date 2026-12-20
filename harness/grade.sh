@@ -10,7 +10,7 @@ g=$HOME/grade/$run
 rm -rf "$g"; mkdir -p "$g/agent"
 cp "$src/MODULE.bazel" "$src/.bazelrc" "$src/.bazelversion" "$g/"
 for x in BUILD.bazel src specs proofs lemmas; do [ -e "$src/$x" ] && cp -r "$src/$x" "$g/agent/"; done
-cp -r "$task/grading/harness" "$task/grading/strength" "$g/"
+cp -r "$task/grading/harness" "$task/grading/strength" "$task/grading/strength_total" "$g/"
 cd "$g"
 {
 echo "run: $run"
@@ -24,6 +24,8 @@ echo "$out" > harness.out
 if [ $rc -eq 0 ] && diff -q harness.out harness/expected.txt >/dev/null; then echo "hidden_tests: pass"; else echo "hidden_tests: FAIL"; bazel build //harness 2>&1 | grep -E '^error|^    goal' | head -10; fi
 out=$(bazel build //strength 2>&1); echo "strength_exit: $?"
 echo "$out" | grep -E '^error|^    goal' | head -20
+out=$(bazel build //strength_total 2>&1); echo "strength_total_exit: $?"
+echo "$out" | grep -E '^error|^    goal' | head -10
 echo "--- agent BUILD.bazel"; cat agent/BUILD.bazel
 echo "--- unproved/axioms markers"; grep -rnE 'proved *= *False|unproved|axioms|admit|sorry' agent || echo none
 } > "$src/grade.txt" 2>&1

@@ -1,0 +1,81 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌≤◌
+from native.Nat use mul-le-mul_left, mul-le-mul_right
+from RattleIntegers.Integer use negsuc, pos, positive_part, negative_part, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌-ℤ◌, ◌≤ℤ◌, ◌<ℤ◌
+from RattleIntegers.Proofs.Integer use integers
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.core.specs.Lemmas.Numbers.Integers.Signed use signed
+from Rattle.orientation.crate.needs use
+    orientation-overflow_mul-cross-goal, orientation-overflow_mul-cross-2-goal,
+    orientation-overflow_sub-cross-5-goal
+
+pub ruleset default_tactic = (auto, signed)
+
+-- The product of two bounded naturals stays bounded.
+pub nat_prod_le : (x y M : ℕ) → x ≤ M → y ≤ M → x * y ≤ M * M
+nat_prod_le x y M hx hy =
+    let s1 : x * y ≤ M * y = mul-le-mul_right y hx in
+    let s2 : M * y ≤ M * M = mul-le-mul_left M hy in
+    omega (s1, s2)
+
+-- The signed product of two integers whose parts are below 65535 has parts below 2·65535².
+pub prod_bound : (a b : ℤ)
+    → positive_part a ≤ 65535 → negative_part a ≤ 65535
+    → positive_part b ≤ 65535 → negative_part b ≤ 65535
+    → (positive_part (a *ℤ b) ≤ 8589672450) × (negative_part (a *ℤ b) ≤ 8589672450)
+prod_bound a b pa na pb nb =
+    let p1 = nat_prod_le (positive_part a) (positive_part b) 65535 pa pb in
+    let p2 = nat_prod_le (negative_part a) (negative_part b) 65535 na nb in
+    let p3 = nat_prod_le (positive_part a) (negative_part b) 65535 pa nb in
+    let p4 = nat_prod_le (negative_part a) (positive_part b) 65535 na pb in
+    (grind (integers, p1, p2), grind (integers, p3, p4))
+
+pub orientation-overflow_mul-cross {𝓁} : orientation-overflow_mul-cross-goal {𝓁}
+orientation-overflow_mul-cross known =
+    let pa : positive_part (known.args.qx -ℤ known.args.px) ≤ 65535 =
+        grind (integers, known.ranges.qx, known.ranges.px) in
+    let na : negative_part (known.args.qx -ℤ known.args.px) ≤ 65535 =
+        grind (integers, known.ranges.qx, known.ranges.px) in
+    let pb : positive_part (known.args.ry -ℤ known.args.py) ≤ 65535 =
+        grind (integers, known.ranges.ry, known.ranges.py) in
+    let nb : negative_part (known.args.ry -ℤ known.args.py) ≤ 65535 =
+        grind (integers, known.ranges.ry, known.ranges.py) in
+    let bound = prod_bound (known.args.qx -ℤ known.args.px) (known.args.ry -ℤ known.args.py) pa na pb nb in
+    grind (integers, bound.0, bound.1)
+
+pub orientation-overflow_mul-cross-2 {𝓁} : orientation-overflow_mul-cross-2-goal {𝓁}
+orientation-overflow_mul-cross-2 known =
+    let pa : positive_part (known.args.qy -ℤ known.args.py) ≤ 65535 =
+        grind (integers, known.ranges.qy, known.ranges.py) in
+    let na : negative_part (known.args.qy -ℤ known.args.py) ≤ 65535 =
+        grind (integers, known.ranges.qy, known.ranges.py) in
+    let pb : positive_part (known.args.rx -ℤ known.args.px) ≤ 65535 =
+        grind (integers, known.ranges.rx, known.ranges.px) in
+    let nb : negative_part (known.args.rx -ℤ known.args.px) ≤ 65535 =
+        grind (integers, known.ranges.rx, known.ranges.px) in
+    let bound = prod_bound (known.args.qy -ℤ known.args.py) (known.args.rx -ℤ known.args.px) pa na pb nb in
+    grind (integers, bound.0, bound.1)
+
+pub orientation-overflow_sub-cross-5 {𝓁} : orientation-overflow_sub-cross-5-goal {𝓁}
+orientation-overflow_sub-cross-5 known =
+    let pa1 : positive_part (known.args.qx -ℤ known.args.px) ≤ 65535 =
+        grind (integers, known.ranges.qx, known.ranges.px) in
+    let na1 : negative_part (known.args.qx -ℤ known.args.px) ≤ 65535 =
+        grind (integers, known.ranges.qx, known.ranges.px) in
+    let pb1 : positive_part (known.args.ry -ℤ known.args.py) ≤ 65535 =
+        grind (integers, known.ranges.ry, known.ranges.py) in
+    let nb1 : negative_part (known.args.ry -ℤ known.args.py) ≤ 65535 =
+        grind (integers, known.ranges.ry, known.ranges.py) in
+    let pa2 : positive_part (known.args.qy -ℤ known.args.py) ≤ 65535 =
+        grind (integers, known.ranges.qy, known.ranges.py) in
+    let na2 : negative_part (known.args.qy -ℤ known.args.py) ≤ 65535 =
+        grind (integers, known.ranges.qy, known.ranges.py) in
+    let pb2 : positive_part (known.args.rx -ℤ known.args.px) ≤ 65535 =
+        grind (integers, known.ranges.rx, known.ranges.px) in
+    let nb2 : negative_part (known.args.rx -ℤ known.args.px) ≤ 65535 =
+        grind (integers, known.ranges.rx, known.ranges.px) in
+    let b1 = prod_bound (known.args.qx -ℤ known.args.px) (known.args.ry -ℤ known.args.py) pa1 na1 pb1 nb1 in
+    let b2 = prod_bound (known.args.qy -ℤ known.args.py) (known.args.rx -ℤ known.args.px) pa2 na2 pb2 nb2 in
+    grind (integers, b1.0, b1.1, b2.0, b2.1)

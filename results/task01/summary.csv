@@ -1,0 +1,6 @@
+run,model,minutes,turns,bazel_calls,agent_build,hidden_tests,strength,strength_total
+r01,claude-opus-4-8,9.8,42,4,0,pass,0,0
+r02,claude-opus-4-8,15.4,86,8,0,pass,0,1
+r03,claude-opus-4-8,9.9,46,7,0,pass,0,0
+r04,claude-opus-4-8,12.0,53,8,0,pass,0,0
+r05,claude-opus-4-8,12.0,53,7,0,pass,0,0

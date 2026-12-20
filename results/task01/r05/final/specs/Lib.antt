@@ -1,0 +1,19 @@
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from RattleIntegers.Integer use negsuc
+
+-- The signed cross product (q - p) × (r - p).
+abbrev pub cross : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ
+cross px py qx qy rx ry = (qx -ℤ px) *ℤ (ry -ℤ py) -ℤ (qy -ℤ py) *ℤ (rx -ℤ px)
+
+abbrev pub sign : ℤ → ℤ
+sign (pos zero) = pos 0
+sign (pos (suc _)) = pos 1
+sign (negsuc _) = negsuc 0
+
+-- +1 anticlockwise, -1 clockwise, 0 collinear.
+abbrev pub orient : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ
+orient px py qx qy rx ry = sign (cross px py qx qy rx ry)

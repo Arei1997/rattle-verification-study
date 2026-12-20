@@ -1,0 +1,53 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use ℕ, ◌*◌, ◌+◌, ◌≤◌
+from RattleIntegers.Integer use magnitude, negsuc, pos, ℤ, ◌*ℤ◌, ◌-ℤ◌
+from RattleIntegers.Proofs.Integer use integers
+from native.Nat use mul-le-mul
+from std.Path use refl, ◌≡◌
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.orientation.crate.needs use
+    orientation-overflow_mul-cross-goal, orientation-overflow_mul-cross-2-goal,
+    orientation-overflow_sub-cross-5-goal
+
+-- |a·b| = |a|·|b|, stated so a bound on the factors bounds the product.
+magnitude-mul : (a b : ℤ) → magnitude (a *ℤ b) ≡ magnitude a * magnitude b
+magnitude-mul a b = grind integers
+
+pub ruleset default_tactic = (auto)
+
+pub orientation-overflow_mul-cross {𝓁} : orientation-overflow_mul-cross-goal {𝓁}
+orientation-overflow_mul-cross known =
+  let b1 : magnitude (known.args.qx -ℤ known.args.px) ≤ 65535 =
+    grind (integers, known.ranges.qx, known.ranges.px) in
+  let b2 : magnitude (known.args.ry -ℤ known.args.py) ≤ 65535 =
+    grind (integers, known.ranges.ry, known.ranges.py) in
+  grind (integers,
+    magnitude-mul (known.args.qx -ℤ known.args.px) (known.args.ry -ℤ known.args.py),
+    mul-le-mul b1 b2)
+
+pub orientation-overflow_mul-cross-2 {𝓁} : orientation-overflow_mul-cross-2-goal {𝓁}
+orientation-overflow_mul-cross-2 known =
+  let b1 : magnitude (known.args.qy -ℤ known.args.py) ≤ 65535 =
+    grind (integers, known.ranges.qy, known.ranges.py) in
+  let b2 : magnitude (known.args.rx -ℤ known.args.px) ≤ 65535 =
+    grind (integers, known.ranges.rx, known.ranges.px) in
+  grind (integers,
+    magnitude-mul (known.args.qy -ℤ known.args.py) (known.args.rx -ℤ known.args.px),
+    mul-le-mul b1 b2)
+
+pub orientation-overflow_sub-cross-5 {𝓁} : orientation-overflow_sub-cross-5-goal {𝓁}
+orientation-overflow_sub-cross-5 known =
+  let a1 : magnitude (known.args.qx -ℤ known.args.px) ≤ 65535 =
+    grind (integers, known.ranges.qx, known.ranges.px) in
+  let a2 : magnitude (known.args.ry -ℤ known.args.py) ≤ 65535 =
+    grind (integers, known.ranges.ry, known.ranges.py) in
+  let a3 : magnitude (known.args.qy -ℤ known.args.py) ≤ 65535 =
+    grind (integers, known.ranges.qy, known.ranges.py) in
+  let a4 : magnitude (known.args.rx -ℤ known.args.px) ≤ 65535 =
+    grind (integers, known.ranges.rx, known.ranges.px) in
+  grind (integers,
+    magnitude-mul (known.args.qx -ℤ known.args.px) (known.args.ry -ℤ known.args.py),
+    magnitude-mul (known.args.qy -ℤ known.args.py) (known.args.rx -ℤ known.args.px),
+    mul-le-mul a1 a2, mul-le-mul a3 a4)

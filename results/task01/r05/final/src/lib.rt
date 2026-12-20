@@ -1,0 +1,16 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn orientation(px: i16, py: i16, qx: i16, qy: i16, rx: i16, ry: i16) -> i8
+    ensures { result ≡ specs.orient px py qx qy rx ry }
+{
+    let cross: i64 = (qx as i64 - px as i64) * (ry as i64 - py as i64)
+        - (qy as i64 - py as i64) * (rx as i64 - px as i64);
+    if cross > 0 {
+        1
+    } else if cross < 0 {
+        -1
+    } else {
+        0
+    }
+}

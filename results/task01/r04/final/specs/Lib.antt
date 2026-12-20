@@ -1,0 +1,4 @@
+from RattleGenerated.Prelude use ℤ, pos, ◌*ℤ◌, ◌-ℤ◌
+
+abbrev pub det : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ
+det px py qx qy rx ry = (qx -ℤ px) *ℤ (ry -ℤ py) -ℤ (qy -ℤ py) *ℤ (rx -ℤ px)

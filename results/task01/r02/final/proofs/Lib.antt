@@ -1,0 +1,55 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.core.specs.Lemmas.Numbers.Integers.Signed use signed
+from RattleIntegers.Proofs.Integer use integers
+from RattleIntegers.Integer use magnitude, positive_part, neg_ℤ, pos, ℤ, ◌*ℤ◌, ◌-ℤ◌, ◌≤ℤ◌
+from Prim.Native.Nat use ℕ, ◌*◌, ◌+◌, ◌≤◌
+from native.Nat use mul-le-mul_left, mul-le-mul_right
+from std.Path use refl, sym, ◌≡◌
+from Rattle.orientation.crate.needs use
+    orientation-overflow_mul-cross-goal, orientation-overflow_mul-cross-2-goal,
+    orientation-overflow_sub-cross-goal
+
+pub magnitude-mul : (a b : ℤ) → magnitude (a *ℤ b) ≡ magnitude a * magnitude b
+magnitude-mul a b = grind integers
+
+pub prod-bounded : (a b : ℤ)
+    → magnitude a ≤ 65536
+    → magnitude b ≤ 65536
+    → magnitude (a *ℤ b) ≤ 65536 * 65536
+prod-bounded a b ha hb =
+    omega (magnitude-mul a b, mul-le-mul_right (magnitude b) ha, mul-le-mul_left 65536 hb)
+
+pub ruleset default_tactic = (auto, signed)
+
+pub orientation-overflow_mul-cross {𝓁} : orientation-overflow_mul-cross-goal {𝓁}
+orientation-overflow_mul-cross known =
+    let ha : magnitude known.ax.result ≤ 65536
+           = omega (integers, known.ax.is, known.ranges.qx, known.ranges.px) in
+    let hb : magnitude known.by.result ≤ 65536
+           = omega (integers, known.by.is, known.ranges.ry, known.ranges.py) in
+    omega (integers, prod-bounded known.ax.result known.by.result ha hb)
+
+pub orientation-overflow_mul-cross-2 {𝓁} : orientation-overflow_mul-cross-2-goal {𝓁}
+orientation-overflow_mul-cross-2 known =
+    let ha : magnitude known.ay.result ≤ 65536
+           = omega (integers, known.ay.is, known.ranges.qy, known.ranges.py) in
+    let hb : magnitude known.bx.result ≤ 65536
+           = omega (integers, known.bx.is, known.ranges.rx, known.ranges.px) in
+    omega (integers, prod-bounded known.ay.result known.bx.result ha hb)
+
+pub orientation-overflow_sub-cross {𝓁} : orientation-overflow_sub-cross-goal {𝓁}
+orientation-overflow_sub-cross known =
+    let ha : magnitude known.ax.result ≤ 65536
+           = omega (integers, known.ax.is, known.ranges.qx, known.ranges.px) in
+    let hb : magnitude known.by.result ≤ 65536
+           = omega (integers, known.by.is, known.ranges.ry, known.ranges.py) in
+    let hc : magnitude known.ay.result ≤ 65536
+           = omega (integers, known.ay.is, known.ranges.qy, known.ranges.py) in
+    let hd : magnitude known.bx.result ≤ 65536
+           = omega (integers, known.bx.is, known.ranges.rx, known.ranges.px) in
+    omega (integers,
+      prod-bounded known.ax.result known.by.result ha hb,
+      prod-bounded known.ay.result known.bx.result hc hd)

@@ -1,0 +1,20 @@
+#![targets("x86_64-linux")]
+
+pub fn orientation(px: i16, py: i16, qx: i16, qy: i16, rx: i16, ry: i16) -> i8
+    ensures ccw { pos 0 <ℤ specs.cross px py qx qy rx ry → result ≡ pos 1 }
+    ensures cw { specs.cross px py qx qy rx ry <ℤ pos 0 → result ≡ pos 0 -ℤ pos 1 }
+    ensures col { specs.cross px py qx qy rx ry ≡ pos 0 → result ≡ pos 0 }
+{
+    let ax = qx as i64 - px as i64;
+    let ay = qy as i64 - py as i64;
+    let bx = rx as i64 - px as i64;
+    let by = ry as i64 - py as i64;
+    let cross = ax * by - ay * bx;
+    if cross > 0 {
+        1
+    } else if cross < 0 {
+        -1
+    } else {
+        0
+    }
+}

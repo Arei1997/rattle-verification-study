@@ -1,0 +1,20 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+use Prim.Native.Nat as Nat
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.core.specs.Lemmas.Numbers.Integers.Signed use signed
+from RattleIntegers.Integer use magnitude, negsuc, pos, ℤ, ◌*ℤ◌
+from RattleIntegers.Proofs.Integer use integers, magnitude-parts, negative_part-mul, positive_part-mul
+from native.Nat use mul-le-mul
+from RattleGenerated.Prelude use ◌≡◌
+
+pub magnitude-times : (a b : ℤ) → magnitude (a *ℤ b) ≡ magnitude a Nat.* magnitude b
+magnitude-times a b = simp (magnitude-parts, positive_part-mul, negative_part-mul) omega
+
+pub size_of_two : (a b : ℤ)
+    → (magnitude a Nat.≤ 65536) × (magnitude b Nat.≤ 65536)
+    → magnitude (a *ℤ b) Nat.≤ 2 Nat.^ 32
+size_of_two a b h = rw (magnitude-times a b) (mul-le-mul h.0 h.1)
+
+pub ruleset default_tactic = (auto, signed, size_of_two, integers)
