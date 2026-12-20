@@ -15,6 +15,7 @@ Design phase. No experiments run yet. Rattle compiler bootstrap in progress (see
 ## Repository map
 | Path | Contents |
 |---|---|
+| [docs/research/rattle-overview.md](docs/research/rattle-overview.md) | What Rattle is and how it differs from Python, Java and C++ |
 | [docs/research/scoping-notes.md](docs/research/scoping-notes.md) | How the research question was formed |
 | [docs/research/literature-scan.md](docs/research/literature-scan.md) | Prior work and the gap |
 | [docs/design/candidate-designs.md](docs/design/candidate-designs.md) | The three designs considered |
