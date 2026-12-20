@@ -80,6 +80,15 @@ Ran `bcdedit /set hypervisorlaunchtype auto` (administrator) and restarted at 12
 - PC kept awake for the duration; closing the lid or choosing Sleep would still interrupt it.
 
 
-## Remaining steps after the bootstrap
-1. Smoke test: `echo hello | bazel run //tests/programs/cat`
+## 2026-12-20 — Bootstrap finished
+
+- Finished 14:53, exit status 0. The log ends with: "Stages 4 and 5 are equal. The compiler is build/rattle, and no theorem covers it."
+- Wall clock 2 h 14 min (2:13:39), well under the README's 4–6 h on 12 cores. CPU time 8 h 57 min, about 4 cores busy on average.
+- Peak memory 7.3 GiB (7,651,172 KB resident); swap never used. The 32 GiB requirement was generous for this machine, so the RAM risk in [feasibility](feasibility.md) did not happen.
+- Output: `rattle/build/rattle`, 107 MiB, SHA-256 `f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0`.
+- The log has many harmless notes that some functions stay as calls in the MIR optimiser; the README warns about these.
+- Note on "no theorem covers it": the compiler's proofs are about its source, but the `rattle` executable links AnTT and musl, which are not verified. This is part of the trusted base I record in the [overview](../research/rattle-overview.md).
+
+## Remaining steps
+1. Smoke test: build and run the repo's `tests/programs/cat` test with Bazel
 2. Build `tests/programs/vec` and `examples/rounding`
