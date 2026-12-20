@@ -35,6 +35,14 @@ dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /nores
 
 **Update after restart (12:27):** still blocked. Hypervisor still not present and WSL2 fails with the same `HCS_E_HYPERV_NOT_INSTALLED` error. CPU reports VT-x enabled in firmware and SLAT supported, so the hardware is fine. Suspects: the hypervisor launch type is set to off in the boot configuration, or the feature is not fully enabled. Diagnosis needs an administrator prompt (`dism /get-featureinfo`, `bcdedit /enum {current}`).
 
+**Diagnosis:** `VirtualMachinePlatform` state is **Enabled**; boot configuration has `hypervisorlaunchtype Off`. Root cause: the hypervisor is disabled at boot (typically set by other virtualisation software or anti-cheat tools).
+
+**Fix (administrator PowerShell, then restart):**
+```powershell
+bcdedit /set hypervisorlaunchtype auto
+```
+Side effect to watch: software that disabled the hypervisor (older VirtualBox/VMware, some emulators or anti-cheat) may run slower or refuse to start. Reverse with `bcdedit /set hypervisorlaunchtype off`.
+
 ## Planned steps once WSL starts
 1. Set `.wslconfig`: `memory=28GB`, `swap=16GB` (the host has 31.8 GB; the bootstrap asks for 32 GiB)
 2. `sudo apt install build-essential git curl` (gcc, coreutils)
