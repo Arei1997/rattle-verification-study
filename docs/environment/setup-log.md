@@ -31,6 +31,8 @@ dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /nores
 
 **Status:** blocked until Virtual Machine Platform is enabled.
 
+**Update (same day):** ran the `dism` command in an administrator PowerShell; it reported "The operation completed successfully". The hypervisor is still not present because Windows has not restarted (last boot 2026-12-15). Next: reboot, then retry.
+
 ## Planned steps once WSL starts
 1. Set `.wslconfig`: `memory=28GB`, `swap=16GB` (the host has 31.8 GB; the bootstrap asks for 32 GiB)
 2. `sudo apt install build-essential git curl` (gcc, coreutils)
