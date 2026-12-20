@@ -5,7 +5,7 @@ An empirical study of how AI coding agents satisfy the verifier of [Rattle](http
 **Question:** when an agent writes both the contract and the code and the proof checks, has it earned the pass, or has it weakened the contract until the check is easy?
 
 ## Status
-Design phase. No experiments run yet. Toolchain setup blocked: Windows Virtual Machine Platform must be enabled (see [setup log](docs/environment/setup-log.md)).
+Design phase. No experiments run yet. Rattle compiler bootstrap in progress (see [setup log](docs/environment/setup-log.md)).
 
 ## Research questions
 - **RQ1 Adequacy:** how often is a passing agent contract weaker than, stronger than, incomparable to, or equivalent to a human reference contract written beforehand?

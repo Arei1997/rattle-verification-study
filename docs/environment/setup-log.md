@@ -69,14 +69,17 @@ Ran `bcdedit /set hypervisorlaunchtype auto` (administrator) and restarted at 12
 
 **Build tools**: installed through WSL's root user (no Ubuntu password needed): `wsl -d Ubuntu -u root -- apt-get install -y build-essential unzip`. Result: gcc 13.3.0, GNU Make 4.3, UnZip 6.00. Ubuntu username is `arei1997`.
 
-**Still needed before the bootstrap**
-- More memory for WSL: bootstrap asks for 32 GiB; WSL currently sees 15 GiB
+**WSL memory**: created `C:\Users\a\.wslconfig` with `[wsl2] memory=28GB swap=16GB`, ran `wsl --shutdown`. Ubuntu now sees 27 GiB RAM + 16 GiB swap, 28 threads.
 
-## Planned steps once WSL starts
-1. Set `.wslconfig`: `memory=28GB`, `swap=16GB` (the host has 31.8 GB; the bootstrap asks for 32 GiB)
-2. `sudo apt install build-essential git curl` (gcc, coreutils)
-3. Install rustup; install Bazelisk as `bazel` in `~/.local/bin`
-4. Clone `anthropics/rattle` inside the Linux filesystem (`~/src`, not `/mnt/c`, for speed); `git checkout 3237c14`
-5. `(cd antt && rustup target add x86_64-unknown-linux-musl)` then `cd rattle && ./bootstrap.sh` (4–6 h)
-6. Smoke test: `echo hello | bazel run //tests/programs/cat`
-7. Build `tests/programs/vec` and `examples/rounding`
+## 2026-12-20 — Bootstrap started
+
+- Started 2026-12-20 12:40 (local time). Expected 4–6 h on 12 cores per the README; this host has 28 threads.
+- Commands: `(cd antt && rustup target add x86_64-unknown-linux-musl)`, then `cd rattle && /usr/bin/time -v ./bootstrap.sh`
+- Output: `~/src/bootstrap.log` in Ubuntu; `/usr/bin/time -v` records elapsed time and peak memory at the end.
+- Stage 0 began (Cargo building AnTT, Rust 1.99.0-nightly toolchain selected by the repo).
+- PC kept awake for the duration; closing the lid or choosing Sleep would still interrupt it.
+
+
+## Remaining steps after the bootstrap
+1. Smoke test: `echo hello | bazel run //tests/programs/cat`
+2. Build `tests/programs/vec` and `examples/rounding`
