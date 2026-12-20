@@ -67,9 +67,10 @@ Ran `bcdedit /set hypervisorlaunchtype auto` (administrator) and restarted at 12
 
 **Rattle source**: cloned to `~/src/rattle` (Linux filesystem), checked out `3237c1496` "Initial release". 1.0 GB including `antt/`, `rattle/`, `skills/`, `x86-model/`. Repo pins Bazel 9.3.1 via `.bazelversion`; Bazelisk fetches it on first use.
 
+**Build tools**: installed through WSL's root user (no Ubuntu password needed): `wsl -d Ubuntu -u root -- apt-get install -y build-essential unzip`. Result: gcc 13.3.0, GNU Make 4.3, UnZip 6.00. Ubuntu username is `arei1997`.
+
 **Still needed before the bootstrap**
-1. `sudo apt install build-essential unzip` (needs my password)
-2. More memory for WSL: bootstrap asks for 32 GiB; WSL currently sees 15 GiB
+- More memory for WSL: bootstrap asks for 32 GiB; WSL currently sees 15 GiB
 
 ## Planned steps once WSL starts
 1. Set `.wslconfig`: `memory=28GB`, `swap=16GB` (the host has 31.8 GB; the bootstrap asks for 32 GiB)
