@@ -43,6 +43,34 @@ bcdedit /set hypervisorlaunchtype auto
 ```
 Side effect to watch: software that disabled the hypervisor (older VirtualBox/VMware, some emulators or anti-cheat) may run slower or refuse to start. Reverse with `bcdedit /set hypervisorlaunchtype off`.
 
+## 2026-12-20 — Attempt 2: WSL2 running, toolchain partly installed
+
+Ran `bcdedit /set hypervisorlaunchtype auto` (administrator) and restarted at 12:31. Hypervisor now present; Ubuntu starts. WSL printed a harmless network notice (`Failed to create network endpoint ... assigned new address`).
+
+**Ubuntu environment**
+| Item | Value |
+|---|---|
+| Distro | Ubuntu 24.04.4 LTS |
+| Memory visible to WSL | 15 GiB (WSL default: half of host) |
+| CPUs | 28 threads, AVX2 present |
+| Bash / coreutils | 5.2.21 / 9.4 (meet 4.4+ / 8.31+) |
+| Already present | git, curl, python3 |
+| Missing (need sudo) | gcc, g++, make, unzip |
+
+**Installed without sudo**
+| Tool | Version | Source |
+|---|---|---|
+| Bazelisk (as `~/.local/bin/bazel`) | v1.31.0 | github.com/bazelbuild/bazelisk release binary |
+| rustup / cargo | 1.29.4 / 1.100.1 | sh.rustup.rs, `--profile minimal` |
+
+`~/.profile` now adds `~/.local/bin` and `~/.cargo/env` to PATH.
+
+**Rattle source**: cloned to `~/src/rattle` (Linux filesystem), checked out `3237c1496` "Initial release". 1.0 GB including `antt/`, `rattle/`, `skills/`, `x86-model/`. Repo pins Bazel 9.3.1 via `.bazelversion`; Bazelisk fetches it on first use.
+
+**Still needed before the bootstrap**
+1. `sudo apt install build-essential unzip` (needs my password)
+2. More memory for WSL: bootstrap asks for 32 GiB; WSL currently sees 15 GiB
+
 ## Planned steps once WSL starts
 1. Set `.wslconfig`: `memory=28GB`, `swap=16GB` (the host has 31.8 GB; the bootstrap asks for 32 GiB)
 2. `sudo apt install build-essential git curl` (gcc, coreutils)
