@@ -33,6 +33,8 @@ dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /nores
 
 **Update (same day):** ran the `dism` command in an administrator PowerShell; it reported "The operation completed successfully". The hypervisor is still not present because Windows has not restarted (last boot 2026-12-15). Next: reboot, then retry.
 
+**Update after restart (12:27):** still blocked. Hypervisor still not present and WSL2 fails with the same `HCS_E_HYPERV_NOT_INSTALLED` error. CPU reports VT-x enabled in firmware and SLAT supported, so the hardware is fine. Suspects: the hypervisor launch type is set to off in the boot configuration, or the feature is not fully enabled. Diagnosis needs an administrator prompt (`dism /get-featureinfo`, `bcdedit /enum {current}`).
+
 ## Planned steps once WSL starts
 1. Set `.wslconfig`: `memory=28GB`, `swap=16GB` (the host has 31.8 GB; the bootstrap asks for 32 GiB)
 2. `sudo apt install build-essential git curl` (gcc, coreutils)
