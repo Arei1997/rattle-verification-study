@@ -5,7 +5,7 @@ An empirical study of how AI coding agents satisfy the verifier of [Rattle](http
 **Question:** when an agent writes both the contract and the code and the proof checks, has it earned the pass, or has it weakened the contract until the check is easy?
 
 ## Status
-Design phase. No experiments run yet.
+Design phase. No experiments run yet. Toolchain setup blocked: Windows Virtual Machine Platform must be enabled (see [setup log](docs/environment/setup-log.md)).
 
 ## Research questions
 - **RQ1 Adequacy:** how often is a passing agent contract weaker than, stronger than, incomparable to, or equivalent to a human reference contract written beforehand?
@@ -21,9 +21,10 @@ Design phase. No experiments run yet.
 | [docs/design/study-protocol.md](docs/design/study-protocol.md) | Full protocol for the chosen design |
 | [docs/decisions/](docs/decisions/) | Numbered decision records |
 | [docs/environment/feasibility.md](docs/environment/feasibility.md) | Hardware and toolchain check |
+| [docs/environment/setup-log.md](docs/environment/setup-log.md) | Dated log of installing Rattle |
 
 ## Roadmap
-1. Install Rattle in WSL2 at a pinned commit; build the `vec` and `rounding` examples
+1. Install Rattle in WSL2 at a pinned commit (bootstrap from source, 4–6 h); build the `vec` and `rounding` examples
 2. Write 5 pilot tasks (reference contract, hidden tests, mutants)
 3. Pilot one model under conditions C0 and C2; refine the gaming taxonomy
 4. Full run, analysis, write-up

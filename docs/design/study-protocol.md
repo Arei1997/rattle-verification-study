@@ -51,7 +51,7 @@ Coding by two raters blind to model and condition; report Cohen's kappa.
 - I write all reference contracts myself, and mine can be wrong; pilot with a second reviewer
 
 ## Feasibility (checked 2026-12-20)
-i7-14700KF (AVX2, 20 cores), 31.8 GB RAM, 98.8 GB free on C:, WSL2 Ubuntu installed. Rattle quick start needs 16 GiB RAM and ~10 GB disk. WSL2 defaults to half of RAM (~16 GB), which is right at the limit; may need a `.wslconfig` memory increase.
+i7-14700KF (AVX2, 20 cores), 31.8 GB RAM, 98.8 GB free on C:, WSL2 Ubuntu installed. The compiler must first be bootstrapped from source (4–6 h, 32 GiB memory), which is borderline on this host. Details: [feasibility](../environment/feasibility.md), [setup log](../environment/setup-log.md).
 
 ## Milestones
 1. Install Rattle in WSL2, build the `vec` and `rounding` examples

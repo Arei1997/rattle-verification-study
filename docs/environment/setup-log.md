@@ -1,0 +1,41 @@
+# Setup log
+
+Chronological record of installing Rattle. Each entry: date, what was run, result.
+
+## 2026-12-20 — Attempt 1: blocked before WSL starts
+
+**Target:** Rattle at commit `3237c1496bb7566637d2bacf51c67d8c984d4e56` ("Initial release", 2026-12-17). See [ADR 0008](../decisions/0008-pin-rattle-commit.md).
+
+**Checked**
+| Item | Result |
+|---|---|
+| WSL version | 3.0.5.0, kernel 6.18.58.1-1 |
+| Distro | Ubuntu, WSL 2 (stopped) |
+| Firmware virtualisation | Enabled |
+| Hypervisor present | **No** |
+| `.wslconfig` | None (defaults apply) |
+
+**Error on starting Ubuntu**
+```
+WSL2 is unable to start since virtualisation is not enabled on this machine.
+Error code: Wsl/Service/CreateInstance/CreateVm/HCS/HCS_E_HYPERV_NOT_INSTALLED
+```
+The Windows "Virtual Machine Platform" optional component is off.
+
+**Fix (needs an administrator PowerShell, then a reboot)**
+```powershell
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+```
+
+**Finding: requirements are heavier than first recorded.** Rattle's "Getting started" requires building the compiler from source first. That needs rustup, Bash 4.4+, coreutils 8.31+, the `x86-model` folder, 4–6 hours on 12 cores and 32 GiB of memory. The 5-minute figure is only the first proof-checking build *after* the compiler exists. [feasibility.md](feasibility.md) has been corrected.
+
+**Status:** blocked until Virtual Machine Platform is enabled.
+
+## Planned steps once WSL starts
+1. Set `.wslconfig`: `memory=28GB`, `swap=16GB` (the host has 31.8 GB; the bootstrap asks for 32 GiB)
+2. `sudo apt install build-essential git curl` (gcc, coreutils)
+3. Install rustup; install Bazelisk as `bazel` in `~/.local/bin`
+4. Clone `anthropics/rattle` inside the Linux filesystem (`~/src`, not `/mnt/c`, for speed); `git checkout 3237c14`
+5. `(cd antt && rustup target add x86_64-unknown-linux-musl)` then `cd rattle && ./bootstrap.sh` (4–6 h)
+6. Smoke test: `echo hello | bazel run //tests/programs/cat`
+7. Build `tests/programs/vec` and `examples/rounding`

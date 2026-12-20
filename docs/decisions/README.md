@@ -11,6 +11,7 @@ Every design decision is recorded as a numbered record (lightweight ADR). Status
 | [0005](0005-literature-review-form.md) | No formal literature review form chosen for now | Accepted | 2026-12-20 |
 | [0006](0006-include-non-anthropic-model.md) | Include at least one non-Anthropic model | Proposed | 2026-12-20 |
 | [0007](0007-reference-contract-language.md) | Language for human reference contracts | Proposed (open) | 2026-12-20 |
+| [0008](0008-pin-rattle-commit.md) | Pin Rattle to the initial-release commit | Accepted | 2026-12-20 |
 
 ## Template
 ```
